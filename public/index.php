@@ -38,6 +38,37 @@ switch ($action) {
         $controller = new \App\Controller\PostController();
         $view = $controller->deleteAction($_REQUEST['id'], $router);
         break;
+
+    case 'advertisement-index':
+        $controller = new \App\Controller\AdvertisementController();
+        $view = $controller->indexAction($templating, $router);
+        break;
+    case 'advertisement-create':
+        $controller = new \App\Controller\AdvertisementController();
+        $view = $controller->createAction($_REQUEST['advertisement'] ?? null, $templating, $router);
+        break;
+    case 'advertisement-edit':
+        if (! $_REQUEST['id']) {
+            break;
+        }
+        $controller = new \App\Controller\AdvertisementController();
+        $view = $controller->editAction($_REQUEST['id'], $_REQUEST['advertisement'] ?? null, $templating, $router);
+        break;
+    case 'advertisement-show':
+        if (! $_REQUEST['id']) {
+            break;
+        }
+        $controller = new \App\Controller\AdvertisementController();
+        $view = $controller->showAction($_REQUEST['id'], $templating, $router);
+        break;
+    case 'advertisement-delete':
+        if (! $_REQUEST['id']) {
+            break;
+        }
+        $controller = new \App\Controller\AdvertisementController();
+        $view = $controller->deleteAction($_REQUEST['id'], $router);
+        break;
+
     case 'info':
         $controller = new \App\Controller\InfoController();
         $view = $controller->infoAction();
